@@ -1,28 +1,38 @@
-import React from 'react';
-
-import { useDarkMode } from '../context/DarkModeContext';
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import IconCompound from './IconCompound';
 import Technologies from './Technologies';
 import { useLanguage } from '../context/LanguageContext';
+import { preloadProjectPage } from './RoutesWithAnimation';
 
 const ProjectCardSecundary = ({ project }) => {
-    const { name, resume, technologies } = project;
-    const { darkMode } = useDarkMode();
-    const navigate = useNavigate();
+    const { name, resume, technologies, id } = project;
     const { t } = useLanguage();
+
     return (
-        <div onClick={() => {
-            navigate(`/project/${project.id}`);
-        }} className={`relative hover:-translate-y-2 transition-transform ease-out cursor-pointer bg-transparent p-6 rounded-xl flex flex-col border-2 border-opacity-40 ${darkMode ? "border-darkMode-text" : "border-lightMode-text"}`}>
+        <Link
+            to={`/project/${id}`}
+            onMouseEnter={preloadProjectPage}
+            onFocus={preloadProjectPage}
+            className="group relative w-full h-full bg-lightMode-surface dark:bg-darkMode-surface border border-lightMode-border dark:border-darkMode-border rounded-none p-6 flex flex-col justify-between gap-4 hover:border-lightMode-primary dark:hover:border-darkMode-primary hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_#3B5BDB] dark:hover:shadow-[4px_4px_0px_0px_#7AA2F7] transition-[transform,border-color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-lightMode-primary dark:focus-visible:ring-darkMode-primary"
+        >
+            <div className="space-y-2.5">
+                <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-bold text-lightMode-text dark:text-darkMode-text group-hover:text-lightMode-primary dark:group-hover:text-darkMode-primary transition-colors">
+                        {name}
+                    </h3>
+                    <IconCompound
+                        id="arrow-up-right-from-square"
+                        className="text-sm text-lightMode-text_muted dark:text-darkMode-text_muted group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-1"
+                    />
+                </div>
 
-            <IconCompound id="arrow-up-right-from-square" className={"absolute right-0 top-0 p-4"} />
+                <p className="text-sm text-lightMode-text_muted dark:text-darkMode-text_muted">
+                    {t(resume.en, resume.es)}
+                </p>
+            </div>
 
-            <h2 className="text-xl font-bold mb-4">{name}</h2>
-            <p className="mb-4">{t(resume.en, resume.es)}</p>
-
-            <Technologies technologies={project.technologies} />
-        </div>
+            <Technologies technologies={technologies} />
+        </Link>
     );
 };
 

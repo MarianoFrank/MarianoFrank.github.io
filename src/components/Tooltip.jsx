@@ -1,45 +1,24 @@
-import React, { useState } from 'react';
-import { useFloating, offset, flip, shift } from '@floating-ui/react-dom';
-import { useDarkMode } from '../context/DarkModeContext';
+import { useState } from 'react';
 
 const Tooltip = ({ children, content }) => {
-    const { darkMode } = useDarkMode();
     const [isOpen, setIsOpen] = useState(false);
 
-    const { refs, floatingStyles } = useFloating({
-        placement: 'top',
-        middleware: [offset(10), flip(), shift()],
-        transform: false
-    });
-
-
     return (
-        // Contenedor 
         <div
-            className="relative "
+            className="relative inline-block"
             onMouseEnter={() => setIsOpen(true)}
             onMouseLeave={() => setIsOpen(false)}
         >
-            {/* Elemento referenciado */}
-            <div ref={refs.setReference}>{children}</div>
+            <div>{children}</div>
 
-            {/* Tooltip */}
-
-            <p
-                ref={refs.setFloating}
-                // style={floatingStyles}
-                className={`pointer-events-none whitespace-nowrap absolute text-sm rounded-md px-2 py-1 z-50 transition-all duration-300
-                    -top-4   
-                    left-1/2 -translate-x-1/2
-                        ${isOpen ? 'bg-opacity-60 -translate-y-5 backdrop-blur-[2px]' : 'opacity-0'}
-                        ${darkMode ?
-                        'bg-darkMode-bg text-darkMode-text border border-[#45475a] shadow-lg'
-                        : 'bg-lightMode-bg text-lightMode-text border border-[#bcc0cc] shadow-sm'}
-                        `}
+            <span
+                role="tooltip"
+                className={`pointer-events-none whitespace-nowrap absolute text-xs font-medium rounded-none px-2.5 py-1 z-50 transition-all duration-150 ease-out -top-2 left-1/2 -translate-x-1/2 bg-slate-900 text-slate-50 dark:bg-slate-800 dark:text-slate-100 border border-slate-700/60 shadow-md ${
+                    isOpen ? 'opacity-100 -translate-y-7' : 'opacity-0 -translate-y-5'
+                }`}
             >
                 {content}
-            </p>
-
+            </span>
         </div>
     );
 };

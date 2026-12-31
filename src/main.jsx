@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router";
 import RoutesWithAnimation from "./components/RoutesWithAnimation";
 
 import "./css/index.css";
-import "./css/normalize.css";
 
 import { LanguageProvider } from "./context/LanguageContext";
 import { DarkModeProvider } from "./context/DarkModeContext";
@@ -16,7 +15,7 @@ const root = document.getElementById("root");
 
 ReactDOM.createRoot(root).render(
 
-  <BrowserRouter basename="/mariano-portfolio">
+  <BrowserRouter>
     <LanguageProvider>
       <DarkModeProvider>
         <RoutesWithAnimation />

@@ -5,16 +5,18 @@ import Contact from '../components/Contact';
 
 const Home = () => {
     return (
-        <div className='bg-gradient w-full py-14'>
-            <div className='bg-gradient'></div>
-            < main className='w-[90%] md:w-full max-w-3xl mx-auto space-y-16 text-lightMode-text dark:text-darkMode-foreground ' >
+        <div className="w-full">
+            <main className="max-w-4xl mx-auto px-5 sm:px-6 py-12 sm:py-16 space-y-20">
                 <Presentation />
-                <Skills />
                 <Projects />
+                <Skills />
                 <Contact />
-            </main >
-        </div >
+            </main>
 
+            <footer className="max-w-4xl mx-auto px-5 sm:px-6 py-8 border-t border-lightMode-border dark:border-darkMode-border text-center text-xs text-lightMode-text_muted dark:text-darkMode-text_muted">
+                © {new Date().getFullYear()} Mariano Frank
+            </footer>
+        </div>
     );
 };
 

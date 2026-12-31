@@ -1,121 +1,128 @@
-import { useParams } from 'react-router';
-
+import { useParams, useNavigate } from 'react-router';
 import projects from '../data/projects';
-import Picture from '../components/Picture';
-import useColor from '../hook/useColors';
 import { useDarkMode } from "../context/DarkModeContext";
 import Button from '../components/Button';
-import { useNavigate } from "react-router";
 import SectionHeader from '../components/SectionHeader';
-import Tooltip from '../components/Tooltip';
 import { useLanguage } from '../context/LanguageContext';
-
-
 
 const ProjectPage = () => {
     const { id } = useParams();
-
-    const project = projects.filter(project => project.id === id)[0];
-
-    const { primaryColor } = useColor("special");
-
-    const { darkMode, toggleDarkMode } = useDarkMode();
-
-    const { t, getCurrentLanguage, toggleLanguage } = useLanguage();
-
+    const project = projects.find((p) => p.id === id);
+    const { darkMode } = useDarkMode();
+    const { t, getCurrentLanguage } = useLanguage();
     const navigate = useNavigate();
 
-    //Modifica los colores de swiper
-    const swiperStyles = {
-        '--swiper-navigation-color': primaryColor,
-        '--swiper-pagination-color': primaryColor
-    };
+    if (!project) {
+        return (
+            <main className="max-w-4xl mx-auto px-5 sm:px-6 py-20 text-center space-y-6">
+                <h1 className="text-2xl font-bold text-lightMode-text dark:text-darkMode-text">
+                    {t("Project not found", "Proyecto no encontrado")}
+                </h1>
+                <Button
+                    onClick={() => navigate("/")}
+                    icon="arrow-left"
+                    text={t("Back to portfolio", "Volver al portfolio")}
+                    buttonType="special"
+                    invertIcon={true}
+                />
+            </main>
+        );
+    }
+
+    const currentLang = getCurrentLanguage();
+    const videoUrl = project.videos
+        ? currentLang === 'es'
+            ? project.videos.spanish
+            : project.videos.english
+        : null;
 
     return (
-        <div className='bg-gradient w-full py-14'>
-            <main className='w-[90%] md:w-full max-w-3xl mx-auto  space-y-16 text-lightMode-text dark:text-darkMode-foreground pb-10'>
+        <main className="max-w-4xl mx-auto px-5 sm:px-6 py-12 sm:py-16 space-y-14">
+            <header className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-lightMode-border dark:border-darkMode-border">
+                    <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-lightMode-text dark:text-darkMode-text">
+                        {project.name}
+                    </h1>
+                    <Button
+                        iconSvg="github"
+                        buttonType="special"
+                        text={t("View on GitHub", "Ver en GitHub")}
+                        url={project.github}
+                    />
+                </div>
 
-                <header className='space-y-6 mb-5'>
-                    {/* Description */}
+                <div
+                    className="space-y-4 text-base leading-relaxed text-lightMode-text_muted dark:text-darkMode-text_muted"
+                    dangerouslySetInnerHTML={{ __html: t(project.introduction.en, project.introduction.es) }}
+                />
+            </header>
 
-                    <SectionHeader text={`${project.name}`} icon="folder-open" />
-                    <div
-                        className="m-0 p-0 space-y-6"
-                        dangerouslySetInnerHTML={{ __html: t(project.introduction.en, project.introduction.es) }}
-                    ></div>
+            <section className="space-y-6">
+                <SectionHeader text={t("Technologies", "Tecnologías")} icon="code" />
 
-                    {/* Actions */}
-                    <div className='flex justify-between items-start md:items-center flex-col sm:flex-row gap-4'>
-                        <div className='flex gap-2'>
-                            <Button onClick={() => navigate("/")} icon="arrow-left" text={t("Back", "Volver")} buttonType="normal" invertIcon={true} />
-                            <Button onClick={toggleDarkMode} icon="moon-over-sun" buttonType="normal" />
-                            <Tooltip content={getCurrentLanguage() === 'en' ? 'ES' : 'EN'} >
-                                <Button
-                                    onClick={toggleLanguage} icon="language" buttonType="normal" />
-                            </Tooltip>
-                        </div>
-                        <Tooltip content={t("See on GitHub", "Ver en GitHub")}>
-                            <Button iconFa="fa-brands fa-github" buttonType="special" text={`${project.name}`} onClick={() => window.open(`${project.github}`)} url={project.github} />
-                        </Tooltip>
-                    </div>
-                </header>
+                <p className="text-sm sm:text-base text-lightMode-text_muted dark:text-darkMode-text_muted">
+                    {t(
+                        "I developed this project mainly using the following tools and technologies:",
+                        "Este proyecto lo desarrollé utilizando principalmente las siguientes herramientas y tecnologías:"
+                    )}
+                </p>
 
-                {/* Technologies */}
-                <section className='space-y-6'>
-                    <SectionHeader text={t("Technologies", "Tecnologías")} icon="code" />
+                <ul className={`grid grid-cols-1 ${project.technologies.length < 5 ? "md:grid-cols-1" : "md:grid-cols-2"} gap-3.5`}>
+                    {project.technologies.map((tech, index) => (
+                        <li
+                            key={index}
+                            className="bg-lightMode-surface dark:bg-darkMode-surface border border-lightMode-border dark:border-darkMode-border rounded-none p-4 flex items-start gap-3"
+                        >
+                            <span
+                                dangerouslySetInnerHTML={{ __html: darkMode ? tech.icon.dark : tech.icon.light }}
+                                className="text-base shrink-0 mt-0.5"
+                            />
+                            <p className="text-sm text-lightMode-text_muted dark:text-darkMode-text_muted">
+                                <span className="font-semibold text-lightMode-text dark:text-darkMode-text">
+                                    {tech.name}
+                                </span>
+                                {tech.description ? ` ${t(tech.description.en, tech.description.es)}` : ""}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
 
-                    <p>{t("I developed this project mainly using the following tools and technologies",
-                        "Este proyecto lo desarrollé utilizando principalmente las siguientes herramientas y tecnologías"
-                    )}:</p>
-                    <ul className={`grid grid-cols-1 ${project.technologies.length < 5 ? "md:grid-cols-1" : `md:grid-cols-2`} gap-y-4 list-none pl-[0.85rem]  w-full m-0`}>
-                        {project.technologies.map((tech, index) => {
-                            return (
-                                <li key={index} className='w-full'>
-                                    <div className="flex items-start gap-x-2">
-                                        <p dangerouslySetInnerHTML={{ __html: darkMode ? tech.icon.dark : tech.icon.light }} className='text-md'></p>
-                                        <p>
-                                            {` ${tech.name} `}
-                                            {tech.description ? `${t(tech.description.en, tech.description.es)}` : ""}
-                                        </p>
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </section>
-
-                <section>
+            {videoUrl && (
+                <section className="space-y-6">
                     <SectionHeader text={t("Demonstration", "Demostración")} icon="image-polaroid" />
-                    <div className='space-y-6'>
-                        <p>{t("Here is a video of", "A continuación, te presento un video de")} <span className='font-bold'>{`${project.name}`}</span> {t("so you can better understand how it works", "para que puedas conocer mejor su funcionamiento.")}</p>
 
-                        {project.videos && (() => {
-                            const currentLang = getCurrentLanguage(); // 'en' o 'es'
-                            const videoUrl = currentLang === 'es' ? project.videos.spanish : project.videos.english;
+                    <p className="text-sm sm:text-base text-lightMode-text_muted dark:text-darkMode-text_muted">
+                        {t("Here is a video of", "A continuación, te presento un video de")}{" "}
+                        <span className="font-semibold text-lightMode-text dark:text-darkMode-text">
+                            {project.name}
+                        </span>{" "}
+                        {t("so you can better understand how it works.", "para que puedas conocer mejor su funcionamiento.")}
+                    </p>
 
-                            return (
-                                <div className="shadow-none w-full overflow-hidden rounded-xl border-2 border-opacity-20 border-darkMode-primary_light dark:border-opacity-20">
-                                    <iframe
-                                        className="w-full min-h-96"
-                                        src={videoUrl.replace("youtu.be/", "www.youtube.com/embed/")}
-                                        title="Project video"
-                                        frameBorder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowFullScreen
-                                    />
-                                </div>
-                            );
-                        })()}
-
-                        <div>
-                            <Button onClick={() => navigate("/")} icon="arrow-left" text={t("Back", "Volver")} buttonType="normal" invertIcon={true} />
-                        </div>
-
+                    <div className="w-full overflow-hidden rounded-none border border-lightMode-border dark:border-darkMode-border bg-lightMode-surface dark:bg-darkMode-surface shadow-sm aspect-video">
+                        <iframe
+                            className="w-full h-full"
+                            src={videoUrl.replace("youtu.be/", "www.youtube.com/embed/")}
+                            title={`${project.name} demo`}
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        />
                     </div>
-
                 </section>
-            </main >
-        </div >
+            )}
+
+            <div className="pt-2">
+                <Button
+                    onClick={() => navigate("/")}
+                    icon="arrow-left"
+                    text={t("Back to portfolio", "Volver al portfolio")}
+                    buttonType="normal"
+                    invertIcon={true}
+                />
+            </div>
+        </main>
     );
 };
 

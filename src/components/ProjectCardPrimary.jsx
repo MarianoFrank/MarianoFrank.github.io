@@ -1,60 +1,55 @@
 import Picture from "./Picture";
 import Button from "./Button";
-import { useState } from "react";
-import { useDarkMode } from "../context/DarkModeContext";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Technologies from "./Technologies";
 import { useLanguage } from "../context/LanguageContext";
-//Este sera la tarjeta principal de los proyectos, tiene mejor diseño y mas información
+import { preloadProjectPage } from "./RoutesWithAnimation";
 
-/* 
-Este componente recibe un objeto project con la siguiente estructura:
-    colors:{
-        dark: "#000",
-        light: "#fff",
-    }
-*/
-
-const ProjectCardPrimary = ({ project, colors, inverted = false }) => {
-
-    const { darkMode } = useDarkMode();
+const ProjectCardPrimary = ({ project, inverted = false }) => {
     const navigate = useNavigate();
-
-    const [hoverCard, setHoverCard] = useState(false);
-
     const { t } = useLanguage();
 
     return (
-        <div className={`flex mb-10 flex-col md:flex-row justify-betweens gap-4 ${inverted ? "md:flex-row-reverse" : ''}`} onMouseEnter={() => setHoverCard(true)} onMouseLeave={() => setHoverCard(false)}>
-            <div
-                style={{
-                    backgroundColor: darkMode ? colors.dark : colors.light,
-                    // backdropFilter: 'blur(1px)',
-                    border: `2px solid ${darkMode ? colors.dark : colors.light}`,
-                }}
+        <article
+            onMouseEnter={preloadProjectPage}
+            onFocus={preloadProjectPage}
+            className={`group flex flex-col md:flex-row md:min-h-[17rem] ${
+                inverted ? "md:flex-row-reverse" : ""
+            } bg-lightMode-surface dark:bg-darkMode-surface border border-lightMode-border dark:border-darkMode-border rounded-none overflow-hidden hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-lightMode-primary dark:hover:border-darkMode-primary hover:shadow-[4px_4px_0px_0px_#3B5BDB] dark:hover:shadow-[4px_4px_0px_0px_#7AA2F7] transition-[transform,border-color,box-shadow] duration-150`}
+        >
+            <Link
+                to={`/project/${project.id}`}
+                aria-label={project.name}
+                className="w-full md:w-[44%] shrink-0 aspect-video md:aspect-auto md:self-stretch overflow-hidden bg-lightMode-surface_hover dark:bg-darkMode-surface_hover block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lightMode-primary dark:focus-visible:ring-darkMode-primary"
+            >
+                <Picture
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                    imageName={`/${project.id}/miniature`}
+                    alt={project.name}
+                />
+            </Link>
 
-                className={`overflow-hidden rounded-xl min-w-fit min-h-fit`}>
-                <Picture className={`shadow-md block w-full md:w-80 h-auto md:h-[12rem]  transition-all duration-200 ease-out rounded-xl relative z-10  ${hoverCard ? 'left-0 top-0' : `top-8 ${inverted ? "left-8" : "-left-8"}`}  `}
-                    imageName={`/${project.id}/miniature`} />
-            </div>
-            <div className="grid grid-cols-1 gap-4 min-h-full">
-                <div className="space-y-4">
-                    <h3 className="font-bold text-xl">{`${project.name}`}</h3>
-                    <p>{t(project.resume.en, project.resume.es)}</p>
-
-                    <Technologies technologies={project.technologies} />
-
+            <div className="p-6 flex flex-col justify-between gap-5 flex-1">
+                <div className="space-y-3">
+                    <h3 className="font-bold text-xl text-lightMode-text dark:text-darkMode-text">
+                        {project.name}
+                    </h3>
+                    <p className="text-sm sm:text-base text-lightMode-text_muted dark:text-darkMode-text_muted">
+                        {t(project.resume.en, project.resume.es)}
+                    </p>
+                    <Technologies technologies={project.technologies} className="pt-1" />
                 </div>
-                {/* El padding bottom es para que no sobresalga la sobra debajo del boton */}
-                <div
-                    className={`self-end pb-1`}
-                >
-                    <Button text={t("Details", "Detalles")} icon="memo-circle-info" onClick={() => {
-                        navigate(`/project/${project.id}`);
-                    }} />
+
+                <div>
+                    <Button
+                        text={t("View Details", "Ver Detalles")}
+                        icon="memo-circle-info"
+                        buttonType="normal"
+                        onClick={() => navigate(`/project/${project.id}`)}
+                    />
                 </div>
             </div>
-        </div >
+        </article>
     );
 };
 

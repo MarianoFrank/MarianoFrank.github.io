@@ -11,10 +11,18 @@ const Picture = ({ className, imageName, alt = "Imagen proyecto" }) => {
     const { avif, webp, jpeg } = getImageSrcSet(imageName);
 
     return (
-        <picture >
+        <picture className="block w-full h-full">
             {avif && <source srcSet={avif} type="image/avif" />}
             {webp && <source srcSet={webp} type="image/webp" />}
-            <img className={`object-cover object-center ${className}`} src={jpeg} alt={alt} type="image/jpeg" loading="lazy" />
+            <img
+                className={`object-cover object-center ${className}`}
+                src={jpeg}
+                alt={alt}
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+            />
         </picture>
     );
 };

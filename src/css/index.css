@@ -3,79 +3,93 @@
 @tailwind utilities;
 
 @layer base {
-
-  p, h1, h2, h3, a, span, li, ul {
-    @apply text-lightMode-text; /* Estilo para el modo claro */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Estilos para el modo oscuro */
-  .dark p,
-  .dark h1,
-  .dark h2,
-  .dark h3,
-  .dark a,
-  .dark span,
-  .dark li,
-  .dark ul {
-    @apply text-darkMode-text; /* Color de texto para modo oscuro */
+  body {
+    @apply bg-lightMode-bg text-lightMode-text dark:bg-darkMode-bg dark:text-darkMode-text font-sans;
   }
 
-  p, h1, h2, h3, a, span, li, ul {
-    @apply tracking-normal leading-normal; /* Estilo para el modo claro */
+  h1, h2, h3, h4 {
+    @apply text-lightMode-text dark:text-darkMode-text tracking-tight;
+  }
+
+  p, li {
+    @apply text-lightMode-text_muted dark:text-darkMode-text_muted leading-relaxed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-
-
-/* Personalización de la barra de desplazamiento */
+/* Custom square scrollbar */
 ::-webkit-scrollbar {
-  width: 4px; /* Ancho de la barra de desplazamiento */
+  width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #04a5e5; /* Color del thumb (parte que se mueve) */
-  border-radius: 4px;
+  background-color: #C5CCE0;
+  border-radius: 0px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #4c4f69; /* Color del thumb cuando el mouse pasa sobre él */
+  background-color: #3B5BDB;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #eff1f5; /* Color de la pista de la barra de desplazamiento */
-  border-radius: 4px;
+  background-color: #F8F9FC;
 }
 
-/* Estilos para la barra de desplazamiento en el modo oscuro */
 .dark ::-webkit-scrollbar-thumb {
-  background-color: #89dceb; /* Color del thumb en modo oscuro */
+  background-color: #3B4261;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background-color: #cdd6f4; /* Color del thumb cuando el mouse pasa sobre él */
+  background-color: #7AA2F7;
 }
 
 .dark ::-webkit-scrollbar-track {
-  background-color: #1e1e2e; /* Color de la pista en modo oscuro */
+  background-color: #1A1B26;
 }
 
-.noise {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  /* background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1400 1400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); */
-  background-image: url("../../public/images/noise.svg");
-  opacity: 0.8;
-  mix-blend-mode: overlay;
-  background-blend-mode: overlay, normal, normal, normal;
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Background container */
-.bg-gradient {
-  position: relative;
-  overflow: hidden;
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up {
+  animation: slide-up-fade 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
