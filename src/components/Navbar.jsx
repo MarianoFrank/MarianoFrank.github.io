@@ -18,7 +18,7 @@ const Navbar = () => {
 
     return (
         <header className="sticky top-0 z-40 w-full border-b border-lightMode-border dark:border-darkMode-border bg-lightMode-bg dark:bg-darkMode-bg">
-            <nav className="max-w-4xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <nav className="max-w-4xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-6">
                     {isHome ? (
                         <a

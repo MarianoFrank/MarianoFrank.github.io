@@ -6,7 +6,7 @@ import Contact from '../components/Contact';
 const Home = () => {
     return (
         <div className="w-full">
-            <main className="max-w-4xl mx-auto px-5 sm:px-6 py-12 sm:py-16 space-y-20">
+            <main className="max-w-4xl mx-auto px-5 sm:px-6 py-10 sm:py-12 space-y-14">
                 <Presentation />
                 <Projects />
                 <Skills />

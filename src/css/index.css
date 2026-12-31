@@ -4,10 +4,17 @@
 
 @layer base {
   html {
+    font-size: 15px;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 14px;
+    }
   }
 
   body {
