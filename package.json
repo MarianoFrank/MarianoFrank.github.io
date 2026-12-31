@@ -19,7 +19,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build && node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
-    "deploy": "gh-pages -d dist --repo=https://github.com/MarianoFrank/MarianoFrank.github.io.git"
+    "deploy": "gh-pages-clean && gh-pages -d dist --no-history --nojekyll --dotfiles --repo=https://github.com/MarianoFrank/MarianoFrank.github.io.git"
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.2",
