@@ -23,10 +23,10 @@ const Navbar = () => {
                     {isHome ? (
                         <a
                             href="#top"
-                            className="font-semibold text-base tracking-tight text-lightMode-text dark:text-darkMode-text flex items-center gap-2 hover:opacity-80 transition-opacity"
+                            className="font-mono font-semibold text-sm tracking-tight text-lightMode-text dark:text-darkMode-text flex items-center gap-2 hover:text-lightMode-primary dark:hover:text-darkMode-primary transition-colors"
                         >
-                            <span className="w-2.5 h-2.5 bg-lightMode-primary dark:bg-darkMode-primary inline-block" />
-                            <span>Mariano Frank</span>
+                            <span className="w-2 h-2 bg-lightMode-primary dark:bg-darkMode-primary inline-block" />
+                            <span>~/portfolio</span>
                         </a>
                     ) : (
                         <button

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículum Vitae — Mariano Frank</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-paper: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #1e3a8a;
+      --border: #e2e8f0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-secondary);
+      line-height: 1.55;
+      padding: 2.5rem 1rem 5rem;
+    }
+
+    .cv-sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      padding: 2.75rem 3rem;
+    }
+
+    /* Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .cv-identity {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .cv-photo {
+      width: 92px;
+      height: 112px;
+      flex-shrink: 0;
+      border: 1px dashed #cbd5e1;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 500;
+      overflow: hidden;
+    }
+
+    .cv-photo svg {
+      width: 28px;
+      height: 28px;
+      opacity: 0.65;
+    }
+
+    .cv-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .cv-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .cv-role {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.3rem;
+    }
+
+    .cv-contact {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .cv-contact li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cv-contact svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .cv-summary {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.65rem;
+    }
+
+    /* Sections */
+    .cv-section {
+      margin-bottom: 1.6rem;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .item-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sub-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0.6rem 0 0.35rem;
+    }
+
+    .bullet-list {
+      padding-left: 1.25rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .bullet-list strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Two-column grid for Education & Courses */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .two-col .cv-section {
+      margin-bottom: 0;
+    }
+
+    .entry {
+      margin-bottom: 0.95rem;
+      font-size: 0.88rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.15rem;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Skills tags */
+    .aptitudes-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    .aptitudes-list li {
+      padding: 0.25rem 0.65rem;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Discreet floating download button */
+    .floating-download {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background-color: var(--text-primary);
+      color: #ffffff;
+      border: 1px solid var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      transition: background-color 150ms ease, transform 150ms ease;
+      z-index: 50;
+    }
+
+    .floating-download:hover {
+      background-color: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .floating-download:active {
+      transform: translateY(0);
+    }
+
+    .floating-download svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 680px) {
+      .cv-sheet {
+        padding: 1.75rem 1.35rem;
+      }
+      .cv-header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .cv-contact {
+        align-items: flex-start;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .cv-sheet {
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .floating-download {
+        display: none !important;
+      }
+      a {
+        color: var(--text-primary);
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cv-sheet">
+    <header class="cv-header">
+      <div class="cv-identity">
+        <div class="cv-photo" aria-label="Espacio para foto personal">
+          <!-- Para agregar tu foto, colocá tu imagen en public/media/foto.jpg, descomentá la línea siguiente y borrá el svg/span -->
+          <!-- <img src="/media/foto.jpg" alt="Mariano Frank" /> -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>Foto</span>
+        </div>
+
+        <div>
+          <h1 class="cv-name">Mariano Frank</h1>
+          <p class="cv-role">Analista en Sistemas · Estudiante de Ingeniería en Sistemas (4to–5to año)</p>
+        </div>
+      </div>
+
+      <ul class="cv-contact">
+        <li>
+          <span>Santa Fe Capital, Argentina</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </li>
+        <li>
+          <a href="mailto:marianofrank@hotmail.com">marianofrank@hotmail.com</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="1" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/frankmariano/" target="_blank" rel="noopener noreferrer">linkedin.com/in/frankmariano</a>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </li>
+      </ul>
+    </header>
+
+    <p class="cv-summary">
+      <strong>Analista en Sistemas</strong> y estudiante avanzado de Ingeniería en Sistemas de Información (finalizando 4to año e ingresando a 5to). Busco una oportunidad laboral en el área de <strong>Sistemas</strong> donde pueda aportar mis conocimientos tanto en <strong>desarrollo de software Full Stack</strong> como en <strong>entornos Linux, infraestructura, redes y automatización</strong>, destacándome por mi aprendizaje rápido y enfoque en la calidad y estabilidad de los sistemas.
+    </p>
+
+    <section class="cv-section">
+      <h2 class="section-title">Experiencia y Práctica Técnica</h2>
+      <div class="item-header">
+        <span class="item-title">Desarrollo Full Stack, Sistemas &amp; Entornos Linux</span>
+        <span class="item-date">2022 – Presente</span>
+      </div>
+      <p class="item-desc">Diseño, implementación y despliegue de aplicaciones web, administración de bases de datos y configuración de entornos contenerizados.</p>
+
+      <p class="sub-label">Áreas y capacidades principales:</p>
+      <ul class="bullet-list">
+        <li>Dashboards para gestión de CRUD de datos, filtros, validaciones y reportes.</li>
+        <li>Sistemas de registro y autenticación (recuperación de contraseñas, control de roles, tokens JWT).</li>
+        <li>Automatización de correos electrónicos, notificaciones y administración de bases de datos.</li>
+        <li>Configuración de entornos en Linux, gestión de contenedores con Docker y fundamentos de redes e infraestructura.</li>
+      </ul>
+
+      <p class="sub-label">Tecnologías y herramientas:</p>
+      <ul class="bullet-list">
+        <li><strong>Sistemas e Infraestructura:</strong> Linux, Docker, Redes, GitHub, Postman.</li>
+        <li><strong>Backend &amp; ORMs:</strong> PHP (Laravel), Node.js (Express), Eloquent, Sequelize, Mongoose.</li>
+        <li><strong>Frontend:</strong> HTML, CSS, SASS, Tailwind CSS, JavaScript, React.</li>
+        <li><strong>Bases de Datos:</strong> PostgreSQL, MySQL, MongoDB.</li>
+      </ul>
+    </section>
+
+    <div class="two-col">
+      <section class="cv-section">
+        <h2 class="section-title">Formación académica</h2>
+
+        <div class="entry">
+          <div class="entry-meta">2020 – Presente</div>
+          <p><span class="entry-title">UTN Facultad Regional Santa Fe:</span> <strong>Analista en Sistemas</strong> (título intermedio obtenido). Actualmente finalizando el 4to año e ingresando a 5to año de Ingeniería en Sistemas de Información.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">2013 – 2019</div>
+          <p><span class="entry-title">Instituto Privado de Educación Técnica IPET D-76 “Juan XXIII”:</span> Técnico en Electrónica (título obtenido). Proyecto final: Diseño y programación de un robot bípedo utilizando Arduino.</p>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="section-title">Cursos de especialización</h2>
+
+        <div class="entry">
+          <div class="entry-meta">2024</div>
+          <p><span class="entry-title">Desarrollador Laravel (Udemy):</span> Desarrollé aplicaciones web con Laravel. Proyecto destacado: API de Pedidos con Carrito y Panel de Gestión en Tiempo Real, consumida con React.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">2023</div>
+          <p><span class="entry-title">Desarrollador Web Full Stack Node.js (Udemy):</span> Manejo de bases de datos con ORMs, autenticación JWT, subida de archivos.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-meta">2022</div>
+          <p><span class="entry-title">Desarrollo Web Full Stack PHP (Udemy):</span> Creación de aplicaciones PHP con el patrón Active Record, subida de archivos, envío de emails y autenticación de usuarios.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="cv-section">
+      <h2 class="section-title">Aptitudes</h2>
+      <ul class="aptitudes-list">
+        <li>Inglés B1</li>
+        <li>Creatividad</li>
+        <li>Disciplina</li>
+        <li>Gestión de conflictos</li>
+        <li>Comunicación</li>
+        <li>Pensamiento crítico</li>
+        <li>Capacidad de aprendizaje autodidacta</li>
+      </ul>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="section-title">Portfolio</h2>
+      <p class="item-desc">
+        En mi portfolio puedes ver mis proyectos y las tecnologías utilizadas, accede con el siguiente enlace:
+        <a href="https://marianofrank.github.io/" target="_blank" rel="noopener noreferrer"><strong>https://marianofrank.github.io/</strong></a>
+      </p>
+    </section>
+  </main>
+
+  <button
+    type="button"
+    class="floating-download"
+    onclick="window.print()"
+    aria-label="Descargar currículum en PDF"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+    <span>Descargar PDF</span>
+  </button>
+</body>
+</html>

@@ -22,12 +22,9 @@
     "deploy": "gh-pages-clean && gh-pages -d dist --no-history --nojekyll --dotfiles --repo=https://github.com/MarianoFrank/MarianoFrank.github.io.git"
   },
   "dependencies": {
-    "@floating-ui/react-dom": "^2.1.2",
-    "motion": "^12.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router": "^7.0.1",
-    "react-typing-effect": "^2.0.5"
+    "react-router": "^7.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",

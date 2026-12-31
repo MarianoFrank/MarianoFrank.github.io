@@ -23,7 +23,7 @@ const ProjectCardPrimary = ({ project, inverted = false }) => {
                 className="w-full md:w-[44%] shrink-0 aspect-video md:aspect-auto md:self-stretch overflow-hidden bg-lightMode-surface_hover dark:bg-darkMode-surface_hover block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lightMode-primary dark:focus-visible:ring-darkMode-primary"
             >
                 <Picture
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                    className="w-full h-full object-cover"
                     imageName={`/${project.id}/miniature`}
                     alt={project.name}
                 />
